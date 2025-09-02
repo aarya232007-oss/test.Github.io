@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gooners Hub - Arsenal FC Fan Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fff;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #db0007;
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+    .logo {
+      width: 60px;
+      margin-bottom: -18px;
+      vertical-align: middle;
+    }
+    nav {
+      background: #232323;
+      text-align: center;
+      padding: 0.5rem 0;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #ffdb00;
+    }
+    main {
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #f9f9f9;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .chant {
+      background: #ffe9ec;
+      border-left: 4px solid #db0007;
+      padding: 1rem;
+      margin: 2rem 0;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .button {
+      background: #db0007;
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 10px 0;
+      transition: background 0.2s;
+    }
+    .button:hover {
+      background: #a90006;
+    }
+    .footer {
+      text-align: center;
+      padding: 1.5rem 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #aaa;
+    }
+    @media (max-width: 600px) {
+      main { margin: 1rem 0.5rem; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal Logo">
+    <h1>Gooners Hub</h1>
+    <p>Welcome to the home of Arsenal FC fans!</p>
+  </header>
+  <nav>
+    <a href="#about">About Arsenal</a>
+    <a href="#news">Latest News</a>
+    <a href="#chant">Sing a Chant</a>
+  </nav>
+  <main>
+    <section id="about">
+      <h2>About Arsenal FC</h2>
+      <p>
+        Arsenal Football Club, based in North London, is one of the most successful and historic clubs in English football. Nicknamed "The Gunners," the club is known for its passionate fanbase – the Gooners!
+      </p>
+      <ul>
+        <li>Founded: 1886</li>
+        <li>Stadium: Emirates Stadium</li>
+        <li>Manager: Mikel Arteta</li>
+        <li>Major Honours: 13 League Titles, 14 FA Cups</li>
+      </ul>
+    </section>
+    <section id="news">
+      <h2>Latest News</h2>
+      <div id="news-container">
+        <p>Loading the latest Arsenal news...</p>
+      </div>
+    </section>
+    <section id="chant">
+      <h2>Gooner Chant</h2>
+      <div class="chant" id="chant-text">
+        "And it's Arsenal, Arsenal FC!<br>
+        We're by far the greatest team, the world has ever seen!"
+      </div>
+      <button class="button" onclick="nextChant()">Sing Another!</button>
+    </section>
+  </main>
+  <div class="footer">
+    &copy; 2025 Gooners Hub | Not affiliated with Arsenal FC
+  </div>
+  <script>
+    // Simple Arsenal chants
+    const chants = [
+      `"And it's Arsenal, Arsenal FC!<br>We're by far the greatest team, the world has ever seen!"`,
+      `"One-nil to the Arsenal!"`,
+      `"We love you Arsenal, we do!<br>Oh Arsenal, we love you!"`,
+      `"Red Army!"`,
+      `"Come on you Gunners!"`
+    ];
+    let chantIndex = 0;
+    function nextChant() {
+      chantIndex = (chantIndex + 1) % chants.length;
+      document.getElementById('chant-text').innerHTML = chants[chantIndex];
+    }
+
+    // Fetch latest Arsenal news headlines using News API (demo with fallback)
+    async function loadNews() {
+      const container = document.getElementById('news-container');
+      try {
+        // You can use your own API key from https://newsapi.org/
+        const res = await fetch('https://newsapi.org/v2/everything?q=arsenal%20fc&sortBy=publishedAt&pageSize=3&apiKey=demo');
+        if (!res.ok) throw new Error('News API limit or error');
+        const data = await res.json();
+        if (data && data.articles && data.articles.length > 0) {
+          container.innerHTML = '';
+          data.articles.forEach(article => {
+            const div = document.createElement('div');
+            div.innerHTML = `<strong><a href="${article.url}" target="_blank">${article.title}</a></strong><br>
+              <span style="color:#888;font-size:0.95em">${article.source.name}</span><br>
+              <span style="font-size:0.95em">${article.description || ''}</span><hr>`;
+            container.appendChild(div);
+          });
+        } else {
+          container.innerHTML = '<p>No news found. Check back soon!</p>';
+        }
+      } catch (e) {
+        // Fallback static news
+        container.innerHTML = `
+          <ul>
+            <li>Arsenal sign a new star midfielder ahead of the new season!</li>
+            <li>Emirates Stadium to host a charity match this October.</li>
+            <li>Gooners worldwide celebrate another big win!</li>
+          </ul>
+          <p style="color:#a00">[Live news unavailable]</p>
+        `;
+      }
+    }
+    loadNews();
+  </script>
+</body>
+</html>
